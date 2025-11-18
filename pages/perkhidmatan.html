@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perkhidmatan - Syarikat Air Perlis</title>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark">SAP</div>
+        <div class="logo-text">
+          <div>Syarikat Air Perlis</div>
+          <div class="tagline">Air Bersih, Hidup Sihat</div>
+        </div>
+      </a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="../index.html">Utama</a>
+      <a href="profil-korporat.html">Profil Korporat</a>
+      <a href="perkhidmatan.html" class="active">Perkhidmatan</a>
+      <a href="maklumat-pengguna.html">Maklumat</a>
+      <a href="inovasi-teknologi.html">Inovasi</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+    
+    <div class="search-bar">
+      <input type="text" placeholder="🔍 Cari perkhidmatan..." />
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Perkhidmatan Kami</h1>
+      <p>Pelbagai perkhidmatan untuk kemudahan dan keselesaan anda</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Perkhidmatan Utama -->
+    <section class="services-section">
+      <h2>🛠️ Perkhidmatan Utama</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">💧</div>
+          <h3>Sambungan Baru</h3>
+          <p>Permohonan untuk sambungan bekalan air baru bagi premis kediaman dan komersial</p>
+          <div class="service-features">
+            <span>✅ Proses dalam talian</span>
+            <span>✅ Panduan langkah demi langkah</span>
+            <span>✅ Semakan status masa nyata</span>
+          </div>
+          <div class="service-actions">
+            <a href="sambungan-baru.html" class="service-btn">Mohon Sekarang</a>
+            <a href="#" class="service-link">Lihat Syarat</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">📝</div>
+          <h3>Pemotongan Akaun</h3>
+          <p>Permohonan untuk memotong bekalan air dan menutup akaun</p>
+          <div class="service-features">
+            <span>✅ Borang dalam talian</span>
+            <span>✅ Penyelesaian bil terakhir</span>
+            <span>✅ Proses pantas</span>
+          </div>
+          <div class="service-actions">
+            <button class="service-btn" onclick="showNotification('Sila log masuk untuk akses perkhidmatan ini', 'info')">Mohon Sekarang</button>
+            <a href="#" class="service-link">Panduan</a>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔄</div>
+          <h3>Pemindahan Akaun</h3>
+          <p>Pemindahan hak milik akaun air kepada pemilik baru</p>
+          <div class="service-features">
+            <span>✅ Pemindahan mudah</span>
+            <span>✅ Penyelesaian bil terdahulu</span>
+            <span>✅ Aktif serta-merta</span>
+          </div>
+          <div class="service-actions">
+            <button class="service-btn" onclick="showNotification('Sila log masuk untuk akses perkhidmatan ini', 'info')">Mohon Sekarang</button>
+            <a href="#" class="service-link">Syarat</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Perkhidmatan Pembayaran -->
+    <section class="services-section">
+      <h2>💳 Perkhidmatan Pembayaran</h2>
+      <div class="payment-methods">
+        <div class="payment-method">
+          <div class="payment-icon">🏦</div>
+          <h4>FPX</h4>
+          <p>Pembayaran melalui akaun bank dalam talian</p>
+        </div>
+        <div class="payment-method">
+          <div class="payment-icon">📱</div>
+          <h4>JomPAY</h4>
+          <p>Pembayaran melalui kod biller: SAP888</p>
+        </div>
+        <div class="payment-method">
+          <div class="payment-icon">💳</div>
+          <h4>Kad Kredit/Debit</h4>
+          <p>Visa, Mastercard diterima</p>
+        </div>
+        <div class="payment-method">
+          <div class="payment-icon">📲</div>
+          <h4>e-Wallet</h4>
+          <p>Boost, Touch 'n Go, GrabPay</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="bayar-bil.html" class="cta-btn-large">Bayar Bil Sekarang</a>
+      </div>
+    </section>
+
+    <!-- Perkhidmatan Aduan -->
+    <section class="services-section">
+      <h2>🚨 Perkhidmatan Aduan</h2>
+      <div class="complaint-types">
+        <div class="complaint-type emergency">
+          <h4>🆕 Aduan Kecemasan</h4>
+          <p>Gangguan bekalan air, paip pecah, pencemaran air</p>
+          <p><strong>Talian: 04-976 1999 (24/7)</strong></p>
+        </div>
+        <div class="complaint-type normal">
+          <h4>📝 Aduan Biasa</h4>
+          <p>Kualiti air, tekanan air rendah, bil tidak tepat</p>
+          <p><strong>Masa Proses: 3-5 hari bekerja</strong></p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 2rem;">
+        <a href="hantar-aduan.html" class="cta-btn-large">Hantar Aduan</a>
+      </div>
+    </section>
+
+    <!-- Masa Operasi -->
+    <section class="services-section">
+      <h2>🕒 Masa Operasi Perkhidmatan</h2>
+      <div class="operation-hours">
+        <div class="operation-item">
+          <h4>Kaunter Urusan</h4>
+          <p>Isnin - Khamis: 8:30 PG - 5:00 PTG</p>
+          <p>Jumaat: 8:30 PG - 12:15 PTG, 2:45 PTG - 5:00 PTG</p>
+        </div>
+        <div class="operation-item">
+          <h4>Talian Kecemasan</h4>
+          <p>24 Jam Sehari, 7 Hari Seminggu</p>
+          <p>04-976 1999</p>
+        </div>
+        <div class="operation-item">
+          <h4>Perkhidmatan Dalam Talian</h4>
+          <p>24/7 (Kecuali waktu penyelenggaraan)</p>
+          <p>Tiada had masa</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>Syarikat Air Perlis</h3>
+        <p>&copy; 2025 Syarikat Air Perlis. Semua Hakcipta Terpelihara.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

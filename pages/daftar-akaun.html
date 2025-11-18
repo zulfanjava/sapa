@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akaun - Syarikat Air Perlis</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .register-container {
+      max-width: 500px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .register-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .register-header h1 {
+      color: #003366;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #333;
+      font-weight: 600;
+    }
+    
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #003366;
+      box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    
+    .register-btn-full {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #003366, #004080);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 1rem;
+    }
+    
+    .register-btn-full:hover {
+      background: linear-gradient(135deg, #004080, #0055aa);
+      transform: translateY(-2px);
+    }
+
+    .register-btn-full:disabled {
+      background: #6c757d;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .register-links {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    
+    .register-links a {
+      color: #003366;
+      text-decoration: none;
+      margin: 0 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .register-links a:hover {
+      color: #004080;
+      text-decoration: underline;
+    }
+
+    .firebase-error {
+      background: #fff5f5;
+      color: #dc3545;
+      padding: 0.8rem;
+      border-radius: 6px;
+      border: 1px solid #f5c6cb;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .success-message {
+      background: #f0fff4;
+      color: #2d8c4e;
+      padding: 0.8rem;
+      border-radius: 6px;
+      border: 1px solid #c6f6d5;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .spinner {
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #003366;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .password-strength {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .strength-weak { color: #dc3545; }
+    .strength-medium { color: #ffc107; }
+    .strength-strong { color: #28a745; }
+
+    .terms-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .terms-checkbox input {
+      margin-top: 0.2rem;
+    }
+
+    .terms-checkbox label {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .terms-checkbox a {
+      color: #003366;
+      text-decoration: none;
+    }
+
+    .terms-checkbox a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark">SAP</div>
+        <div class="logo-text">
+          <div>Syarikat Air Perlis</div>
+          <div class="tagline">Air Bersih, Hidup Sihat</div>
+        </div>
+      </a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="../index.html">Utama</a>
+      <a href="profil-korporat.html">Profil Korporat</a>
+      <a href="perkhidmatan.html">Perkhidmatan</a>
+      <a href="maklumat-pengguna.html">Maklumat</a>
+      <a href="inovasi-teknologi.html">Inovasi</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+    
+    <div class="search-bar">
+      <input type="text" placeholder="🔍 Cari..." />
+    </div>
+  </nav>
+
+  <div class="register-container">
+    <div class="register-header">
+      <h1>Daftar Akaun Baru</h1>
+      <p>Sila isi maklumat di bawah untuk mendaftar akaun baru</p>
+    </div>
+    
+    <div id="firebaseError" class="firebase-error"></div>
+    <div id="successMessage" class="success-message"></div>
+    
+    <form id="registerForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">Nama Pertama *</label>
+          <input type="text" id="firstName" placeholder="Nama pertama" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="lastName">Nama Akhir *</label>
+          <input type="text" id="lastName" placeholder="Nama akhir" required>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Alamat Emel *</label>
+        <input type="email" id="email" placeholder="contoh: nama@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Nombor Telefon *</label>
+        <input type="tel" id="phone" placeholder="contoh: 012-3456789" required>
+      </div>
+
+      <div class="form-group">
+        <label for="icNumber">No. Kad Pengenalan *</label>
+        <input type="text" id="icNumber" placeholder="contoh: 901231-01-1234" required>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Alamat Penuh *</label>
+        <input type="text" id="address" placeholder="Alamat rumah anda" required>
+      </div>
+
+      <div class="form-group">
+        <label for="accountType">Jenis Akaun *</label>
+        <select id="accountType" required>
+          <option value="">Pilih jenis akaun</option>
+          <option value="residential">Pengguna Kediaman</option>
+          <option value="commercial">Pengguna Komersial</option>
+          <option value="industrial">Pengguna Perindustrian</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Kata Laluan *</label>
+        <input type="password" id="password" placeholder="Minimum 6 aksara" required minlength="6">
+        <div id="passwordStrength" class="password-strength"></div>
+      </div>
+      
+      <div class="form-group">
+        <label for="confirmPassword">Sahkan Kata Laluan *</label>
+        <input type="password" id="confirmPassword" placeholder="Taip semula kata laluan" required>
+        <div id="passwordMatch" class="password-strength"></div>
+      </div>
+
+      <div class="terms-checkbox">
+        <input type="checkbox" id="agreeTerms" required>
+        <label for="agreeTerms">
+          Saya bersetuju dengan <a href="syarat-penggunaan.html">Syarat Penggunaan</a> dan 
+          <a href="dasar-privasi.html">Dasar Privasi</a> Syarikat Air Perlis *
+        </label>
+      </div>
+      
+      <button type="submit" class="register-btn-full" id="registerButton">
+        Daftar Akaun
+      </button>
+    </form>
+    
+    <div class="register-links">
+      <p>Sudah ada akaun? <a href="login.html">Log Masuk di sini</a></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>Syarikat Air Perlis</h3>
+        <p>&copy; 2025 Syarikat Air Perlis. Semua Hakcipta Terpelihara.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK v9+ -->
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { 
+      getAuth, 
+      createUserWithEmailAndPassword, 
+      sendEmailVerification,
+      onAuthStateChanged 
+    } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+    import { 
+      getFirestore, 
+      doc, 
+      setDoc,
+      collection,
+      query,
+      where,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAzNmuKUWx1aQxzNQNRHW0BoTH57v4hYsE",
+      authDomain: "syarikatairperlis-abe99.firebaseapp.com",
+      projectId: "syarikatairperlis-abe99",
+      storageBucket: "syarikatairperlis-abe99.firebasestorage.app",
+      messagingSenderId: "697911311694",
+      appId: "1:697911311694:web:1d41c9980f014e5a51721f",
+      measurementId: "G-C0V4MWLWV7"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Form elements
+    const registerForm = document.getElementById('registerForm');
+    const registerButton = document.getElementById('registerButton');
+    const errorDiv = document.getElementById('firebaseError');
+    const successDiv = document.getElementById('successMessage');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const passwordStrengthDiv = document.getElementById('passwordStrength');
+    const passwordMatchDiv = document.getElementById('passwordMatch');
+
+    // Password strength checker
+    passwordInput.addEventListener('input', checkPasswordStrength);
+    confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+
+    function checkPasswordStrength() {
+      const password = passwordInput.value;
+      let strength = '';
+      let strengthClass = '';
+      
+      if (password.length === 0) {
+        strength = '';
+      } else if (password.length < 6) {
+        strength = 'Lemah (minimum 6 aksara)';
+        strengthClass = 'strength-weak';
+      } else if (password.length < 8) {
+        strength = 'Sederhana';
+        strengthClass = 'strength-medium';
+      } else {
+        // Check for strong password (mix of characters)
+        const hasUpperCase = /[A-Z]/.test(password);
+        const hasLowerCase = /[a-z]/.test(password);
+        const hasNumbers = /\d/.test(password);
+        const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+        
+        const strengthScore = [hasUpperCase, hasLowerCase, hasNumbers, hasSpecialChar].filter(Boolean).length;
+        
+        if (strengthScore >= 3) {
+          strength = 'Kuat';
+          strengthClass = 'strength-strong';
+        } else {
+          strength = 'Sederhana';
+          strengthClass = 'strength-medium';
+        }
+      }
+      
+      passwordStrengthDiv.textContent = strength;
+      passwordStrengthDiv.className = `password-strength ${strengthClass}`;
+    }
+
+    function checkPasswordMatch() {
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+      
+      if (confirmPassword.length === 0) {
+        passwordMatchDiv.textContent = '';
+      } else if (password === confirmPassword) {
+        passwordMatchDiv.textContent = 'Kata laluan sepadan';
+        passwordMatchDiv.className = 'password-strength strength-strong';
+      } else {
+        passwordMatchDiv.textContent = 'Kata laluan tidak sepadan';
+        passwordMatchDiv.className = 'password-strength strength-weak';
+      }
+    }
+
+    // Registration form handler
+    registerForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      await handleRegistration();
+    });
+
+    async function handleRegistration() {
+      // Get form values
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const icNumber = document.getElementById('icNumber').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const accountType = document.getElementById('accountType').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const agreeTerms = document.getElementById('agreeTerms').checked;
+
+      // Clear previous messages
+      errorDiv.style.display = 'none';
+      errorDiv.textContent = '';
+      successDiv.style.display = 'none';
+
+      // Validation
+      if (!agreeTerms) {
+        showError('Sila setuju dengan Syarat Penggunaan dan Dasar Privasi');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showError('Kata laluan tidak sepadan. Sila pastikan kedua-dua kata laluan sama.');
+        return;
+      }
+
+      if (password.length < 6) {
+        showError('Kata laluan mesti mengandungi sekurang-kurangnya 6 aksara');
+        return;
+      }
+
+      // IC Number validation
+      const icRegex = /^[0-9]{6}-[0-9]{2}-[0-9]{4}$/;
+      if (!icRegex.test(icNumber)) {
+        showError('Format No. Kad Pengenalan tidak sah (contoh: 901231-01-1234)');
+        return;
+      }
+
+      // Phone validation (Malaysian format)
+      const phoneRegex = /^(\+?6?01)[0-46-9]-*[0-9]{7,8}$/;
+      const cleanPhone = phone.replace(/[-\\s]/g, '');
+      if (!phoneRegex.test(cleanPhone)) {
+        showError('Sila masukkan nombor telefon Malaysia yang sah (contoh: 012-3456789)');
+        return;
+      }
+
+      // Show loading state
+      registerButton.innerHTML = '<div class="spinner"></div> Mendaftar...';
+      registerButton.disabled = true;
+      registerForm.classList.add('loading');
+
+      try {
+        // Check if email already exists
+        const emailQuery = query(collection(db, 'users'), where('email', '==', email));
+        const emailSnapshot = await getDocs(emailQuery);
+        
+        if (!emailSnapshot.empty) {
+          throw new Error('auth/email-already-exists');
+        }
+
+        // Check if IC number already exists
+        const icQuery = query(collection(db, 'users'), where('icNumber', '==', icNumber));
+        const icSnapshot = await getDocs(icQuery);
+        
+        if (!icSnapshot.empty) {
+          showError('No. Kad Pengenalan ini sudah didaftarkan. Sila gunakan No. Kad Pengenalan lain.');
+          return;
+        }
+
+        // Create user in Firebase Authentication
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+
+        console.log("Pendaftaran berjaya:", user);
+
+        // Create user document in Firestore
+        const userData = {
+          firstName: firstName,
+          lastName: lastName,
+          fullName: `${firstName} ${lastName}`,
+          email: email,
+          phone: phone,
+          icNumber: icNumber,
+          address: address,
+          accountType: accountType,
+          accountNumber: generateAccountNumber(),
+          accountStatus: 'active',
+          createdAt: new Date().toISOString(),
+          lastLogin: new Date().toISOString(),
+          emailVerified: false,
+          preferences: {}
+        };
+
+        await setDoc(doc(db, 'users', user.uid), userData);
+
+        // Send email verification
+        await sendEmailVerification(user);
+
+        // Show success message
+        successDiv.innerHTML = `
+          <strong>Pendaftaran Berjaya!</strong><br>
+          Akaun anda telah berjaya didaftarkan. Sila semak emel anda untuk mengesahkan alamat emel.
+          No. Akaun: <strong>${userData.accountNumber}</strong>
+        `;
+        successDiv.style.display = 'block';
+
+        showNotification('Pendaftaran berjaya! Sila semak emel untuk pengesahan.', 'success');
+
+        // Store user session
+        localStorage.setItem('sap_user_logged_in', 'true');
+        localStorage.setItem('sap_user_email', user.email);
+        localStorage.setItem('sap_user_uid', user.uid);
+
+        // Redirect to dashboard after 5 seconds
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 5000);
+
+      } catch (error) {
+        console.error("Ralat pendaftaran:", error.code, error.message);
+        const errorMessage = getMalayErrorMessage(error.code);
+        showError(errorMessage);
+        showNotification(errorMessage, 'error');
+      } finally {
+        // Reset loading state
+        registerButton.innerHTML = 'Daftar Akaun';
+        registerButton.disabled = false;
+        registerForm.classList.remove('loading');
+      }
+    }
+
+    function generateAccountNumber() {
+      const timestamp = Date.now().toString();
+      return 'ACC-' + timestamp.slice(-8);
+    }
+
+    function getMalayErrorMessage(errorCode) {
+      const errorMessages = {
+        'auth/email-already-in-use': 'Emel ini sudah didaftarkan. Sila gunakan emel lain atau log masuk.',
+        'auth/email-already-exists': 'Emel ini sudah didaftarkan. Sila gunakan emel lain.',
+        'auth/invalid-email': 'Format emel tidak sah.',
+        'auth/operation-not-allowed': 'Pendaftaran emel/kata laluan tidak dibenarkan.',
+        'auth/weak-password': 'Kata laluan terlalu lemah. Sila gunakan kata laluan yang lebih kuat.',
+        'auth/network-request-failed': 'Ralat rangkaian. Sila semak sambungan internet anda.',
+        'auth/too-many-requests': 'Terlalu banyak percubaan. Sila cuba selepas beberapa ketika.'
+      };
+      
+      return errorMessages[errorCode] || 'Ralat pendaftaran. Sila cuba lagi.';
+    }
+
+    function showError(message) {
+      errorDiv.textContent = message;
+      errorDiv.style.display = 'block';
+      successDiv.style.display = 'none';
+    }
+
+    // Check if user is already logged in
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // User is signed in, redirect to dashboard
+        showNotification('Anda telah log masuk. Mengalihkan ke dashboard...', 'info');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 2000);
+      }
+    });
+
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification notification-${type}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        border-left: 4px solid ${type === 'success' ? '#4caf50' : type === 'error' ? '#f44336' : '#003366'};
+        z-index: 10000;
+        max-width: 350px;
+        animation: slideIn 0.3s ease;
+      `;
+      notification.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        if (notification.parentElement) {
+          notification.remove();
+        }
+      }, 5000);
+    }
+
+    // Add CSS for slide-in animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+  
+  <script src="../script.js"></script>
+</body>
+</html>

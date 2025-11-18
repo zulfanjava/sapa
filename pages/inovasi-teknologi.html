@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inovasi & Teknologi - Syarikat Air Perlis</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .innovation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .innovation-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      border-left: 5px solid #003366;
+    }
+    
+    .innovation-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .progress-bar {
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      height: 100%;
+      background: #4caf50;
+      border-radius: 4px;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #003366;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark">SAP</div>
+        <div class="logo-text">
+          <div>Syarikat Air Perlis</div>
+          <div class="tagline">Air Bersih, Hidup Sihat</div>
+        </div>
+      </a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="../index.html">Utama</a>
+      <a href="profil-korporat.html">Profil Korporat</a>
+      <a href="perkhidmatan.html">Perkhidmatan</a>
+      <a href="maklumat-pengguna.html">Maklumat</a>
+      <a href="inovasi-teknologi.html" class="active">Inovasi</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Inovasi & Teknologi</h1>
+      <p>Meneroka masa depan pengurusan air melalui teknologi</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Projek Digitalisasi -->
+    <section class="content-section">
+      <h2>💻 Projek Digitalisasi Syarikat</h2>
+      <div class="innovation-grid">
+        <div class="innovation-card">
+          <div class="innovation-icon">🌐</div>
+          <h3>Sistem Pengurusan Pelanggan Terintegrasi</h3>
+          <p>Platform menyeluruh untuk pengurusan hubungan pelanggan dengan AI-powered chatbot dan analitik data.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 90%"></div>
+          </div>
+          <small>90% Selesai - Dilancarkan Oktober 2025</small>
+        </div>
+        
+        <div class="innovation-card">
+          <div class="innovation-icon">📊</div>
+          <h3>Pusat Data Air Pintar</h3>
+          <p>Sistem analitik data masa nyata untuk ramalan permintaan dan pengurusan sumber air yang optimum.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 75%"></div>
+          </div>
+          <small>75% Selesai - Jangkaan Disember 2025</small>
+        </div>
+        
+        <div class="innovation-card">
+          <div class="innovation-icon">🚰</div>
+          <h3>Sistem Kawalan Kualiti Air Automatik</h3>
+          <p>Pemantauan kualiti air 24/7 dengan sensor IoT dan sistem amaran awal untuk pencemaran.</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 60%"></div>
+          </div>
+          <small>60% Selesai - Jangkaan Mac 2026</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sistem Meter Pintar -->
+    <section class="content-section" id="meter-pintar">
+      <h2>📟 Sistem Meter Pintar</h2>
+      <div class="innovation-grid">
+        <div class="innovation-card">
+          <div class="innovation-icon">📡</div>
+          <h3>Meter Air AMI</h3>
+          <p>Meter Bacaan Automatik dengan komunikasi RF untuk bacaan masa nyata tanpa perlu lawatan fizikal.</p>
+          <ul>
+            <li>Bacaan setiap 30 minit</li>
+            <li>Pengesanan kebocoran automatik</li>
+            <li>Notifikasi penggunaan tidak normal</li>
+          </ul>
+        </div>
+        
+        <div class="innovation-card">
+          <div class="innovation-icon">📲</div>
+          <h3>Aplikasi Meter Pintar</h3>
+          <p>Akses data penggunaan terperinci melalui aplikasi mudah alih dengan notifikasi masa nyata.</p>
+          <ul>
+            <li>Monitor penggunaan harian</li>
+            <li>Peringkat penjimatan</li>
+            <li>Perbandingan dengan jiran</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin: 2rem 0;">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">15,000</div>
+            <div>Meter Pintar Dipasang</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">92%</div>
+            <div>Ketepatan Bacaan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">35%</div>
+            <div>Pengurangan Aduan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">18%</div>
+            <div>Penjimatan Air</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistik Penggunaan Air -->
+    <section class="content-section" id="statistik">
+      <h2>📈 Statistik Penggunaan Air</h2>
+      <div class="card">
+        <h3>Trend Penggunaan 2025</h3>
+        <div style="height: 300px; background: #f8f9fa; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #666; margin: 1rem 0;">
+          [Graf Interaktif - Statistik Penggunaan Air]
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">125,430</div>
+            <div>Pelanggan Aktif</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">35 m³</div>
+            <div>Purata Penggunaan/Bulan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">8.2%</div>
+            <div>Pertumbuhan Tahunan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">98.5%</div>
+            <div>Ketersediaan Perkhidmatan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>Syarikat Air Perlis</h3>
+        <p>&copy; 2025 Syarikat Air Perlis. Semua Hakcipta Terpelihara.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

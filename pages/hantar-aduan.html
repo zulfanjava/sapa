@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hantar Aduan - Syarikat Air Perlis</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .complaint-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .complaint-type-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .complaint-type {
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .complaint-type:hover,
+    .complaint-type.selected {
+      border-color: #003366;
+      background: #f0f8ff;
+    }
+    
+    .complaint-type.emergency {
+      border-color: #dc3545;
+    }
+    
+    .complaint-type.emergency.selected {
+      background: #fff5f5;
+    }
+    
+    .form-section {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    
+    .upload-area {
+      border: 2px dashed #ddd;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      margin: 1rem 0;
+      cursor: pointer;
+    }
+    
+    .upload-area:hover {
+      border-color: #003366;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark">SAP</div>
+        <div class="logo-text">
+          <div>Syarikat Air Perlis</div>
+          <div class="tagline">Air Bersih, Hidup Sihat</div>
+        </div>
+      </a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="../index.html">Utama</a>
+      <a href="profil-korporat.html">Profil Korporat</a>
+      <a href="perkhidmatan.html">Perkhidmatan</a>
+      <a href="maklumat-pengguna.html">Maklumat</a>
+      <a href="inovasi-teknologi.html">Inovasi</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Hantar Aduan</h1>
+      <p>Sistem e-Complaint untuk kemudahan anda</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="complaint-container">
+      <div class="complaint-type-selector">
+        <div class="complaint-type" onclick="selectComplaintType('normal')">
+          <div style="font-size: 2rem;">📝</div>
+          <h3>Aduan Biasa</h3>
+          <p>Kualiti air, tekanan rendah, bil tidak tepat</p>
+          <small>Masa proses: 3-5 hari bekerja</small>
+        </div>
+        <div class="complaint-type emergency" onclick="selectComplaintType('emergency')">
+          <div style="font-size: 2rem;">🚨</div>
+          <h3>Aduan Kecemasan</h3>
+          <p>Gangguan bekalan, paip pecah, pencemaran air</p>
+          <small>Talian: 04-976 1999 (24/7)</small>
+        </div>
+      </div>
+
+      <form id="complaintForm">
+        <div class="form-section">
+          <h3>Maklumat Pengadu</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label>Nama Penuh *</label>
+              <input type="text" required>
+            </div>
+            <div class="form-group">
+              <label>No. Telefon *</label>
+              <input type="tel" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email">
+            </div>
+            <div class="form-group">
+              <label>No. Akaun SAP</label>
+              <input type="text">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Butiran Aduan</h3>
+          <div class="form-group">
+            <label>Jenis Masalah *</label>
+            <select required>
+              <option value="">Pilih jenis masalah</option>
+              <option value="gangguan">Gangguan Bekalan Air</option>
+              <option value="tekanan">Tekanan Air Rendah</option>
+              <option value="kualiti">Kualiti Air (Keruh/Bau)</option>
+              <option value="paip">Paip Bocor/Pecah</option>
+              <option value="bil">Isu Bil/Tarif</option>
+              <option value="lain">Lain-lain</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Alamat Kejadian *</label>
+            <textarea rows="3" placeholder="Alamat penuh tempat kejadian" required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>Keterangan Masalah *</label>
+            <textarea rows="5" placeholder="Terangkan masalah dengan terperinci..." required></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>Tarikh & Masa Kejadian *</label>
+            <input type="datetime-local" required>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Lampiran (Optional)</h3>
+          <p>Muat naik gambar atau video yang berkaitan</p>
+          <div class="upload-area" onclick="document.getElementById('fileUpload').click()">
+            <div style="font-size: 3rem;">📎</div>
+            <p>Klik untuk muat naik fail</p>
+            <small>PNG, JPG, MP4 - Maksimum 10MB</small>
+          </div>
+          <input type="file" id="fileUpload" style="display: none;" multiple>
+        </div>
+
+        <button type="submit" class="cta-btn-large" style="width: 100%;">Hantar Aduan</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>Syarikat Air Perlis</h3>
+        <p>&copy; 2025 Syarikat Air Perlis. Semua Hakcipta Terpelihara.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function selectComplaintType(type) {
+      document.querySelectorAll('.complaint-type').forEach(item => {
+        item.classList.remove('selected');
+      });
+      event.target.closest('.complaint-type').classList.add('selected');
+      
+      if (type === 'emergency') {
+        showNotification('Untuk kes kecemasan, sila hubungi 04-976 1999 (24 jam)', 'warning');
+      }
+    }
+
+    document.getElementById('complaintForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      showNotification('Aduan berjaya dihantar! No. Rujukan: SAP-CMP-2025-00123', 'success');
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 3000);
+    });
+  </script>
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Syarikat Air Perlis</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .login-container {
+      max-width: 400px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .login-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .login-header h1 {
+      color: #003366;
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #333;
+      font-weight: 600;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #003366;
+      box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.1);
+    }
+    
+    .login-btn-full {
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #003366, #004080);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .login-btn-full:hover {
+      background: linear-gradient(135deg, #004080, #0055aa);
+      transform: translateY(-2px);
+    }
+
+    .login-btn-full:disabled {
+      background: #6c757d;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .login-links {
+      text-align: center;
+      margin-top: 1.5rem;
+    }
+    
+    .login-links a {
+      color: #003366;
+      text-decoration: none;
+      margin: 0 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .login-links a:hover {
+      color: #004080;
+      text-decoration: underline;
+    }
+
+    .firebase-error {
+      background: #fff5f5;
+      color: #dc3545;
+      padding: 0.8rem;
+      border-radius: 6px;
+      border: 1px solid #f5c6cb;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .spinner {
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #003366;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .success-message {
+      background: #f0fff4;
+      color: #2d8c4e;
+      padding: 0.8rem;
+      border-radius: 6px;
+      border: 1px solid #c6f6d5;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark">SAP</div>
+        <div class="logo-text">
+          <div>Syarikat Air Perlis</div>
+          <div class="tagline">Air Bersih, Hidup Sihat</div>
+        </div>
+      </a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="../index.html">Utama</a>
+      <a href="profil-korporat.html">Profil Korporat</a>
+      <a href="perkhidmatan.html">Perkhidmatan</a>
+      <a href="maklumat-pengguna.html">Maklumat</a>
+      <a href="inovasi-teknologi.html">Inovasi</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+    
+    <div class="search-bar">
+      <input type="text" placeholder="🔍 Cari..." />
+    </div>
+  </nav>
+
+  <div class="login-container">
+    <div class="login-header">
+      <h1>Log Masuk</h1>
+      <p>Sila log masuk ke akaun anda</p>
+    </div>
+    
+    <div id="firebaseError" class="firebase-error"></div>
+    <div id="successMessage" class="success-message"></div>
+    
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Emel / ID Pengguna</label>
+        <input type="email" id="email" placeholder="Masukkan emel atau ID pengguna" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Kata Laluan</label>
+        <input type="password" id="password" placeholder="Masukkan kata laluan" required>
+      </div>
+      
+      <div class="form-group">
+        <button type="submit" class="login-btn-full" id="loginButton">
+          Log Masuk
+        </button>
+      </div>
+    </form>
+    
+    <div class="login-links">
+      <a href="javascript:void(0)" onclick="handleForgotPassword()">Lupa Kata Laluan?</a>
+      <a href="daftar-akaun.html">Daftar Akaun Baru</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>Syarikat Air Perlis</h3>
+        <p>&copy; 2025 Syarikat Air Perlis. Semua Hakcipta Terpelihara.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK v9+ -->
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-analytics.js";
+
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAzNmuKUWx1aQxzNQNRHW0BoTH57v4hYsE",
+      authDomain: "syarikatairperlis-abe99.firebaseapp.com",
+      projectId: "syarikatairperlis-abe99",
+      storageBucket: "syarikatairperlis-abe99.firebasestorage.app",
+      messagingSenderId: "697911311694",
+      appId: "1:697911311694:web:1d41c9980f014e5a51721f",
+      measurementId: "G-C0V4MWLWV7"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const analytics = getAnalytics(app);
+
+    // Login form handler
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      handleLogin();
+    });
+
+    async function handleLogin() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const loginButton = document.getElementById('loginButton');
+      const errorDiv = document.getElementById('firebaseError');
+      const successDiv = document.getElementById('successMessage');
+
+      // Clear previous messages
+      errorDiv.style.display = 'none';
+      errorDiv.textContent = '';
+      successDiv.style.display = 'none';
+
+      // Show loading state
+      loginButton.innerHTML = '<div class="spinner"></div> Memproses...';
+      loginButton.disabled = true;
+      document.getElementById('loginForm').classList.add('loading');
+
+      try {
+        // Firebase authentication
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const user = userCredential.user;
+        
+        console.log("Login berjaya:", user);
+        
+        // Store user session
+        localStorage.setItem('sap_user_logged_in', 'true');
+        localStorage.setItem('sap_user_email', user.email);
+        localStorage.setItem('sap_user_uid', user.uid);
+        
+        // Create/update user document in Firestore
+        await createUserDocument(user.uid, user.email);
+        
+        showNotification('Log masuk berjaya! Mengalihkan ke dashboard...', 'success');
+        
+        // Redirect to dashboard after successful login
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 2000);
+        
+      } catch (error) {
+        // Handle errors
+        const errorMessage = getMalayErrorMessage(error.code);
+        
+        console.error("Ralat log masuk:", error.code, errorMessage);
+        
+        // Show error message
+        errorDiv.textContent = errorMessage;
+        errorDiv.style.display = 'block';
+        
+        showNotification(errorMessage, 'error');
+      } finally {
+        // Reset loading state
+        loginButton.innerHTML = 'Log Masuk';
+        loginButton.disabled = false;
+        document.getElementById('loginForm').classList.remove('loading');
+      }
+    }
+
+    function getMalayErrorMessage(errorCode) {
+      const errorMessages = {
+        'auth/invalid-email': 'Format emel tidak sah.',
+        'auth/user-disabled': 'Akaun ini telah dilumpuhkan.',
+        'auth/user-not-found': 'Akaun tidak dijumpai. Sila daftar akaun baru.',
+        'auth/wrong-password': 'Kata laluan salah. Sila cuba lagi.',
+        'auth/too-many-requests': 'Terlalu banyak percubaan. Sila cuba selepas beberapa ketika.',
+        'auth/network-request-failed': 'Ralat rangkaian. Sila semak sambungan internet anda.',
+        'auth/operation-not-allowed': 'Operasi log masuk tidak dibenarkan.',
+        'auth/invalid-credential': 'Maklumat log masuk tidak sah.',
+        'auth/missing-password': 'Sila masukkan kata laluan.'
+      };
+      
+      return errorMessages[errorCode] || 'Ralat log masuk. Sila cuba lagi.';
+    }
+
+    async function handleForgotPassword() {
+      const email = document.getElementById('email').value;
+      const errorDiv = document.getElementById('firebaseError');
+      const successDiv = document.getElementById('successMessage');
+      
+      if (!email) {
+        errorDiv.textContent = 'Sila masukkan emel anda untuk menetapkan semula kata laluan.';
+        errorDiv.style.display = 'block';
+        return;
+      }
+      
+      try {
+        await sendPasswordResetEmail(auth, email);
+        
+        // Show success message
+        successDiv.textContent = 'Emel tetapan semula kata laluan telah dihantar! Sila semak peti mel anda.';
+        successDiv.style.display = 'block';
+        errorDiv.style.display = 'none';
+        
+        showNotification('Emel tetapan semula kata laluan telah dihantar!', 'success');
+      } catch (error) {
+        const errorMessage = getMalayErrorMessage(error.code);
+        errorDiv.textContent = errorMessage;
+        errorDiv.style.display = 'block';
+        successDiv.style.display = 'none';
+        showNotification(errorMessage, 'error');
+      }
+    }
+
+    async function createUserDocument(userId, userEmail) {
+      try {
+        const userDocRef = doc(db, 'users', userId);
+        const userDoc = await getDoc(userDocRef);
+        
+        if (!userDoc.exists()) {
+          // Create new user document
+          await setDoc(userDocRef, {
+            email: userEmail,
+            createdAt: new Date().toISOString(),
+            lastLogin: new Date().toISOString(),
+            accountType: 'regular',
+            preferences: {},
+            fullName: '',
+            phone: '',
+            accountNumber: 'ACC-' + Date.now().toString().slice(-8)
+          });
+          console.log('Dokumen pengguna baru dicipta');
+        } else {
+          // Update last login
+          await setDoc(userDocRef, {
+            lastLogin: new Date().toISOString()
+          }, { merge: true });
+          console.log('Kemaskini masa log masuk terakhir');
+        }
+      } catch (error) {
+        console.error('Ralat mencipta dokumen pengguna:', error);
+      }
+    }
+
+    // Check if user is already logged in
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // User is signed in
+        console.log("Pengguna telah log masuk:", user.email);
+        
+        // If user is already logged in and visits login page, redirect to dashboard
+        if (window.location.pathname.includes('login.html')) {
+          showNotification('Anda telah log masuk. Mengalihkan ke dashboard...', 'info');
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 1500);
+        }
+      } else {
+        // User is signed out
+        console.log("Tiada pengguna log masuk");
+      }
+    });
+
+    // Make functions available globally
+    window.handleForgotPassword = handleForgotPassword;
+
+    function showNotification(message, type = 'info') {
+      // Use your existing notification system or create a simple one
+      const notification = document.createElement('div');
+      notification.className = `notification notification-${type}`;
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: white;
+        padding: 1rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        border-left: 4px solid ${type === 'success' ? '#4caf50' : type === 'error' ? '#f44336' : '#003366'};
+        z-index: 10000;
+        max-width: 350px;
+        animation: slideIn 0.3s ease;
+      `;
+      notification.innerHTML = `
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span>${type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️'}</span>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Auto remove after 5 seconds
+      setTimeout(() => {
+        if (notification.parentElement) {
+          notification.remove();
+        }
+      }, 5000);
+    }
+
+    // Add CSS for slide-in animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Export auth and db for use in other scripts
+    window.firebaseAuth = auth;
+    window.firebaseDb = db;
+  </script>
+  
+  <script src="../script.js"></script>
+</body>
+</html>

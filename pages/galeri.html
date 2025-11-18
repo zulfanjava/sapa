@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri - Syarikat Air Perlis</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .gallery-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+    
+    .gallery-filter {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      padding: 0.8rem 1.5rem;
+      border: 2px solid #003366;
+      background: white;
+      color: #003366;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #003366;
+      color: white;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .gallery-image {
+      width: 100%;
+      height: 200px;
+      background: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #666;
+    }
+    
+    .gallery-info {
+      padding: 1rem;
+      background: white;
+    }
+    
+    .gallery-category {
+      display: inline-block;
+      background: #003366;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark">SAP</div>
+        <div class="logo-text">
+          <div>Syarikat Air Perlis</div>
+          <div class="tagline">Air Bersih, Hidup Sihat</div>
+        </div>
+      </a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="../index.html">Utama</a>
+      <a href="profil-korporat.html">Profil Korporat</a>
+      <a href="perkhidmatan.html">Perkhidmatan</a>
+      <a href="maklumat-pengguna.html">Maklumat</a>
+      <a href="inovasi-teknologi.html">Inovasi</a>
+      <a href="galeri.html" class="active">Galeri</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Galeri</h1>
+      <p>Momen-momen berharga Syarikat Air Perlis</p>
+    </div>
+  </div>
+
+  <div class="gallery-container">
+    <div class="gallery-filter">
+      <button class="filter-btn active" onclick="filterGallery('all')">Semua</button>
+      <button class="filter-btn" onclick="filterGallery('aktiviti')">Aktiviti Korporat</button>
+      <button class="filter-btn" onclick="filterGallery('csr')">Program CSR</button>
+      <button class="filter-btn" onclick="filterGallery('komuniti')">Aktiviti Komuniti</button>
+      <button class="filter-btn" onclick="filterGallery('infrastruktur')">Infrastruktur</button>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Aktiviti Korporat -->
+      <div class="gallery-item" data-category="aktiviti">
+        <div class="gallery-image">🏢</div>
+        <div class="gallery-info">
+          <span class="gallery-category">Aktiviti Korporat</span>
+          <h3>Majlis Pelancaran Meter Pintar</h3>
+          <p>Pelancaran rasmi sistem meter pintar AMI di ibu pejabat SAP</p>
+          <small>15 Oktober 2025</small>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="aktiviti">
+        <div class="gallery-image">🎓</div>
+        <div class="gallery-info">
+          <span class="gallery-category">Aktiviti Korporat</span>
+          <h3>Program Latihan Kakitangan</h3>
+          <p>Sesi latihan teknologi terkini untuk kakitangan teknikal</p>
+          <small>8 Oktober 2025</small>
+        </div>
+      </div>
+
+      <!-- Program CSR -->
+      <div class="gallery-item" data-category="csr">
+        <div class="gallery-image">🤝</div>
+        <div class="gallery-info">
+          <span class="gallery-category">Program CSR</span>
+          <h3>Kempen Penjimatan Air Sekolah</h3>
+          <p>Program kesedaran penjimatan air di sekolah-sekolah sekitar Perlis</p>
+          <small>5 Oktober 2025</small>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="csr">
+        <div class="gallery-image">💧</div>
+        <div class="gallery-info">
+          <span class="gallery-category">Program CSR</span>
+          <h3>Bantuan Air Percuma</h3>
+          <p>Program bantuan air percuma untuk keluarga B40 di Perlis</p>
+          <small>28 September 2025</small>
+        </div>
+      </div>
+
+      <!-- Aktiviti Komuniti -->
+      <div class="gallery-item" data-category="komuniti">
+        <div class="gallery-image">🎪</div>
+        <div class="gallery-info">
+          <span class="gallery-category">Aktiviti Komuniti</span>
+          <h3>Karnival Air Perlis 2025</h3>
+          <p>Acara tahunan bersama komuniti dengan pelbagai aktiviti menarik</p>
+          <small>20 September 2025</small>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="komuniti">
+        <div class="gallery-image">👨‍👩‍👧‍👦</div>
+        <div class="gallery-info">
+          <span class="gallery-category">Aktiviti Komuniti</span>
+          <h3>Hari Terbuka SAP</h3>
+          <p>Lawatan ibu bapa dan anak-anak ke loji rawatan air</p>
+          <small>12 September 2025</small>
+        </div>
+      </div>
+
+      <!-- Infrastruktur -->
+      <div class="gallery-item" data-category="infrastruktur">
+        <div class="gallery-image">🏗️</div>
+        <div class="gallery-info">
+          <span class="gallery-category">Infrastruktur</span>
+          <h3>Pembinaan Loji Rawatan Baharu</h3>
+          <p>Kemajuan pembinaan loji rawatan air di Kuala Perlis</p>
+          <small>30 Ogos 2025</small>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="infrastruktur">
+        <div class="gallery-image">🔧</div>
+        <div class="gallery-info">
+          <span class="gallery-category">Infrastruktur</span>
+          <h3>Naik Taraf Rangkaian Paip</h3>
+          <p>Kerja-kerja naik taraf rangkaian paip utama di Kangar</p>
+          <small>25 Ogos 2025</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>Syarikat Air Perlis</h3>
+        <p>&copy; 2025 Syarikat Air Perlis. Semua Hakcipta Terpelihara.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filterGallery(category) {
+      // Update active filter button
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+      
+      // Filter gallery items
+      const items = document.querySelectorAll('.gallery-item');
+      items.forEach(item => {
+        if (category === 'all' || item.dataset.category === category) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+  </script>
+  <script src="../script.js"></script>
+</body>
+</html>

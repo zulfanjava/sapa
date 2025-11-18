@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semak Bil - Syarikat Air Perlis</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .bill-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .bill-search {
+      background: #f8f9fa;
+      padding: 2rem;
+      border-radius: 8px;
+      margin-bottom: 2rem;
+    }
+    
+    .search-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+    }
+    
+    .search-form input {
+      padding: 0.8rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    
+    .search-form button {
+      background: #003366;
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    
+    .bill-result {
+      display: none;
+    }
+    
+    .bill-details {
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      border: 2px solid #003366;
+    }
+    
+    .bill-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid #eee;
+    }
+    
+    .bill-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .bill-amount {
+      text-align: center;
+      font-size: 2rem;
+      color: #003366;
+      font-weight: bold;
+      margin: 2rem 0;
+    }
+    
+    .bill-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark">SAP</div>
+        <div class="logo-text">
+          <div>Syarikat Air Perlis</div>
+          <div class="tagline">Air Bersih, Hidup Sihat</div>
+        </div>
+      </a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="../index.html">Utama</a>
+      <a href="profil-korporat.html">Profil Korporat</a>
+      <a href="perkhidmatan.html">Perkhidmatan</a>
+      <a href="maklumat-pengguna.html">Maklumat</a>
+      <a href="inovasi-teknologi.html">Inovasi</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+    
+    <div class="search-bar">
+      <input type="text" placeholder="🔍 Cari..." />
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Semak Bil Air</h1>
+      <p>Semak bil air terkini anda dengan mudah</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="bill-container">
+      <div class="bill-search">
+        <h3>🔍 Semak Bil Anda</h3>
+        <p>Masukkan No. Akaun atau No. Kad Pengenalan untuk menyemak bil</p>
+        <form class="search-form" id="billSearchForm">
+          <input type="text" placeholder="No. Akaun atau No. Kad Pengenalan" required>
+          <button type="submit">Semak Bil</button>
+        </form>
+      </div>
+      
+      <div class="bill-result" id="billResult">
+        <div class="bill-details">
+          <div class="bill-header">
+            <h2>Penyata Bil Air</h2>
+            <p>Bil untuk bulan Oktober 2025</p>
+          </div>
+          
+          <div class="bill-info">
+            <div>
+              <p><strong>No. Akaun:</strong> SAP8820156789</p>
+              <p><strong>Nama:</strong> AHMAD BIN ISMAIL</p>
+              <p><strong>Alamat:</strong> NO 123, JALAN KANGAR, 01000 KANGAR, PERLIS</p>
+            </div>
+            <div>
+              <p><strong>Tarikh Bil:</strong> 25 OKT 2025</p>
+              <p><strong>Tarikh Akhir Bayar:</strong> 10 NOV 2025</p>
+              <p><strong>Status:</strong> BELUM BAYAR</p>
+            </div>
+          </div>
+          
+          <div class="bill-breakdown">
+            <h4>Butiran Bil</h4>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #eee;">Penggunaan Semasa</td>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #eee; text-align: right;">35 m³</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #eee;">Kadar (0-20 m³)</td>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #eee; text-align: right;">RM 22.00</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #eee;">Kadar (21-35 m³)</td>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #eee; text-align: right;">RM 33.00</td>
+              </tr>
+              <tr>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #eee;">Caj Perkhidmatan</td>
+                <td style="padding: 0.5rem; border-bottom: 1px solid #eee; text-align: right;">RM 5.00</td>
+              </tr>
+            </table>
+          </div>
+          
+          <div class="bill-amount">
+            JUMLAH: RM 60.00
+          </div>
+          
+          <div class="bill-actions">
+            <a href="bayar-bil.html" class="cta-btn">Bayar Sekarang</a>
+            <button class="cta-btn-secondary" onclick="window.print()">Cetak Bil</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>Syarikat Air Perlis</h3>
+        <p>&copy; 2025 Syarikat Air Perlis. Semua Hakcipta Terpelihara.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('billSearchForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('billResult').style.display = 'block';
+      showNotification('Bil berjaya dijumpai!', 'success');
+    });
+  </script>
+  <script src="../script.js"></script>
+</body>
+</html>

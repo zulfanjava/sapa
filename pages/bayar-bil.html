@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bayar Bil - Syarikat Air Perlis</title>
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .payment-container {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+    
+    .payment-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    
+    .payment-steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #ddd;
+      z-index: 1;
+    }
+    
+    .step {
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      background: white;
+      padding: 0 1rem;
+    }
+    
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #ddd;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.5rem;
+      font-weight: bold;
+    }
+    
+    .step.active .step-number {
+      background: #003366;
+    }
+    
+    .step.completed .step-number {
+      background: #4caf50;
+    }
+    
+    .payment-method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0;
+    }
+    
+    .payment-method-card {
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .payment-method-card:hover,
+    .payment-method-card.selected {
+      border-color: #003366;
+      background: #f0f8ff;
+    }
+    
+    .payment-icon-large {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .bill-summary {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem 0;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 12px;">
+        <div class="logo-mark">SAP</div>
+        <div class="logo-text">
+          <div>Syarikat Air Perlis</div>
+          <div class="tagline">Air Bersih, Hidup Sihat</div>
+        </div>
+      </a>
+    </div>
+    
+    <div class="nav-links">
+      <a href="../index.html">Utama</a>
+      <a href="profil-korporat.html">Profil Korporat</a>
+      <a href="perkhidmatan.html">Perkhidmatan</a>
+      <a href="maklumat-pengguna.html">Maklumat</a>
+      <a href="inovasi-teknologi.html">Inovasi</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1>Bayar Bil Air</h1>
+      <p>Pembayaran dalam talian yang selamat dan mudah</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="payment-container">
+      <div class="payment-steps">
+        <div class="step active">
+          <div class="step-number">1</div>
+          <div>Pilih Kaedah Bayaran</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div>Maklumat Pembayaran</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div>Pengesahan</div>
+        </div>
+      </div>
+
+      <div class="bill-summary">
+        <h3>Ringkasan Bil</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+          <div>
+            <strong>No. Akaun:</strong> SAP8820156789<br>
+            <strong>Nama:</strong> AHMAD BIN ISMAIL<br>
+            <strong>Jumlah Bayaran:</strong>
+          </div>
+          <div style="text-align: right;">
+            <strong>Bil Oktober 2025</strong><br>
+            <strong>Tarikh Akhir: 10 NOV 2025</strong><br>
+            <div style="font-size: 1.5rem; color: #003366; font-weight: bold;">RM 60.00</div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Pilih Kaedah Pembayaran</h3>
+      <div class="payment-method-grid">
+        <div class="payment-method-card" onclick="selectPaymentMethod('fpx')">
+          <div class="payment-icon-large">🏦</div>
+          <h4>FPX</h4>
+          <p>Pembayaran Internet Banking</p>
+        </div>
+        <div class="payment-method-card" onclick="selectPaymentMethod('jompay')">
+          <div class="payment-icon-large">📱</div>
+          <h4>JomPAY</h4>
+          <p>Biller Code: SAP888</p>
+        </div>
+        <div class="payment-method-card" onclick="selectPaymentMethod('creditcard')">
+          <div class="payment-icon-large">💳</div>
+          <h4>Kad Kredit/Debit</h4>
+          <p>Visa & Mastercard</p>
+        </div>
+        <div class="payment-method-card" onclick="selectPaymentMethod('ewallet')">
+          <div class="payment-icon-large">📲</div>
+          <h4>e-Wallet</h4>
+          <p>Boost, TnG, GrabPay</p>
+        </div>
+      </div>
+
+      <div id="paymentDetails" style="display: none;">
+        <h3>Maklumat Pembayaran</h3>
+        <form id="paymentForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nama Pemegang Kad</label>
+              <input type="text" placeholder="Nama seperti pada kad" required>
+            </div>
+            <div class="form-group">
+              <label>Nombor Kad</label>
+              <input type="text" placeholder="1234 5678 9012 3456" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Tarikh Tamat</label>
+              <input type="text" placeholder="MM/YY" required>
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="123" required>
+            </div>
+          </div>
+          <button type="submit" class="cta-btn-large" style="width: 100%;">Bayar Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-info">
+        <h3>Syarikat Air Perlis</h3>
+        <p>&copy; 2025 Syarikat Air Perlis. Semua Hakcipta Terpelihara.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function selectPaymentMethod(method) {
+      // Remove selected class from all cards
+      document.querySelectorAll('.payment-method-card').forEach(card => {
+        card.classList.remove('selected');
+      });
+      
+      // Add selected class to clicked card
+      event.target.closest('.payment-method-card').classList.add('selected');
+      
+      // Show payment details
+      document.getElementById('paymentDetails').style.display = 'block';
+      
+      // Update steps
+      document.querySelectorAll('.step')[0].classList.add('completed');
+      document.querySelectorAll('.step')[1].classList.add('active');
+    }
+
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      showNotification('Pembayaran berjaya! Resit akan dihantar ke email anda.', 'success');
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 3000);
+    });
+  </script>
+  <script src="../script.js"></script>
+</body>
+</html>

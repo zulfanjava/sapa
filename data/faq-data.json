@@ -1,0 +1,30 @@
+{
+  "faq_categories": [
+    {
+      "category": "Perkhidmatan Pelanggan",
+      "questions": [
+        {
+          "question": "Bagaimana cara memohon sambungan air baru?",
+          "answer": "Anda boleh memohon sambungan air baru melalui portal dalam talian kami dengan mengisi borang permohonan dan menyertakan dokumen yang diperlukan seperti salinan kad pengenalan dan bukti pemilikan premis."
+        },
+        {
+          "question": "Berapa lama masa yang diambil untuk pemasangan sambungan baru?",
+          "answer": "Masa pemasangan biasanya mengambil masa 7-14 hari bekerja selepas permohonan diluluskan dan bayaran dibuat."
+        }
+      ]
+    },
+    {
+      "category": "Pembayaran Bil",
+      "questions": [
+        {
+          "question": "Apakah kaedah pembayaran yang diterima?",
+          "answer": "Kami menerima pembayaran melalui FPX, JomPAY (Biller Code: SAP888), kad kredit/debit, dan e-wallet (Boost, Touch 'n Go, GrabPay)."
+        },
+        {
+          "question": "Bagaimana jika saya terlepas tarikh bayaran?",
+          "answer": "Bayaran lewat akan dikenakan penalti 1% daripada jumlah bil. Bekalan air mungkin akan dipotong jika bil tidak dibayar selepas 60 hari."
+        }
+      ]
+    }
+  ]
+}
